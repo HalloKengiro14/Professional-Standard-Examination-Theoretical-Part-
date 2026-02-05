@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เฉลยละเอียด V-NET เทคโนโลยีสารสนเทศ 2568 (ฉบับเจาะลึก)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Professional Exam Guide (Slate, Indigo, Emerald, Amber) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .keyword-box {
+            background-color: #fffbeb; /* Amber-50 */
+            border-left: 4px solid #f59e0b; /* Amber-500 */
+            padding: 0.75rem 1rem;
+            margin-top: 0.75rem;
+            font-size: 0.95em;
+            color: #b45309;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .answer-box {
+            margin-bottom: 0.75rem;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 shadow-sm z-10 flex-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-200">IT</div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">เฉลยละเอียด V-NET 2568</h1>
+                    <p class="text-xs text-slate-500">สำหรับ ปวส. เทคโนโลยีสารสนเทศ (ครบ 5 สมรรถนะ)</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> พร้อมสอบ 100%</span>
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full border border-indigo-100">รวม Keywords สำคัญ</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex-1 flex flex-col md:flex-row overflow-hidden max-w-7xl mx-auto w-full">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="bg-white md:w-72 flex-none border-r border-slate-200 overflow-y-auto md:h-full flex flex-row md:flex-col shadow-inner md:shadow-none z-0">
+            <div class="p-4 md:p-6 space-y-1 w-full flex md:block overflow-x-auto md:overflow-visible gap-2 md:gap-0">
+                <button onclick="app.switchTab('intro')" id="nav-intro" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-bold transition-all whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-100 mb-4">
+                    📚 คำแนะนำการสอบ
+                </button>
+                
+                <div class="hidden md:block px-4 py-2 text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">สมรรถนะงาน (Competencies)</div>
+                
+                <button onclick="app.switchTab(1)" id="nav-1" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 text-slate-600 transition-colors whitespace-nowrap border border-transparent">
+                    🛠️ 1. งานพัฒนาระบบ
+                </button>
+                <button onclick="app.switchTab(2)" id="nav-2" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 text-slate-600 transition-colors whitespace-nowrap border border-transparent">
+                    🔌 2. สนับสนุนเทคนิค (Network)
+                </button>
+                <button onclick="app.switchTab(3)" id="nav-3" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 text-slate-600 transition-colors whitespace-nowrap border border-transparent">
+                    📊 3. งานวิเคราะห์ข้อมูล
+                </button>
+                <button onclick="app.switchTab(4)" id="nav-4" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 text-slate-600 transition-colors whitespace-nowrap border border-transparent">
+                    📱 4. พัฒนา Mobile App
+                </button>
+                <button onclick="app.switchTab(5)" id="nav-5" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 text-slate-600 transition-colors whitespace-nowrap border border-transparent">
+                    ☁️ 5. Cloud & Software Arch
+                </button>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 p-4 md:p-8 relative scroll-smooth" id="main-content">
+            <!-- Dynamic Content Injected Here -->
+        </main>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const appData = {
+            competencies: {
+                1: {
+                    title: "สมรรถนะงานที่ 1: งานพัฒนาระบบ (System Development)",
+                    icon: "🛠️",
+                    intro: "ครอบคลุมการวิเคราะห์ข้อผิดพลาด การเขียนโค้ดที่ปลอดภัย (Secure Coding) การออกแบบระบบด้วย UML และการทดสอบระบบ",
+                    topics: [
+                        {
+                            title: "ข้อ 1: การวิเคราะห์ข้อผิดพลาด & Secure Coding",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "1.1 การอ่านและวิเคราะห์ Stack Trace / Error Log",
+                                    a: "<div class='answer-box'>ต้องระบุ 3 องค์ประกอบหลัก: 1) <b>ชื่อไฟล์ (Filename)</b> ที่เกิด Error 2) <b>บรรทัดที่เกิดเหตุ (Line Number)</b> 3) <b>ลำดับการเรียกฟังก์ชัน (Call Stack)</b> เพื่อระบุต้นตอของปัญหา</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Filename, Line Number, Call Stack, TypeError (Node.js), FileNotFoundError (Python)"
+                                },
+                                {
+                                    q: "1.2 หลักการ Secure Coding & Input Validation (แก้ SQL Injection)",
+                                    a: "<div class='answer-box'>วิธีป้องกัน SQL Injection คือห้ามต่อ String SQL โดยตรง ต้องใช้ <b>Parameterized Queries</b> หรือ <b>Prepared Statements</b> เพื่อแยกคำสั่ง SQL ออกจากข้อมูล และต้องทำ <b>Input Validation</b> ตรวจสอบข้อมูลขาเข้าเสมอ</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Parameterized Queries, Prepared Statements, Input Validation, OWASP Top 10"
+                                },
+                                {
+                                    q: "1.3 การออกแบบระบบให้ยั่งยืน (Sustainable Design)",
+                                    a: "<div class='answer-box'>ประกอบด้วย: <b>Clean Code</b> (โค้ดอ่านง่าย บำรุงรักษาง่าย), <b>Test Case</b> (มีชุดทดสอบครอบคลุม), <b>System Integration</b> (เชื่อมต่อระบบผ่าน API มาตรฐาน) และ <b>Session Management</b> (จัดการ Login/Logout ปลอดภัย)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Clean Code, Test Case, System Integration (API), Session Management (Timeout, Token)"
+                                }
+                            ]
+                        },
+                        {
+                            title: "ข้อ 2: UML, Validation & Virtualization",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "2.1 เลือกใช้ UML Diagram และแสดงแผนภาพ (ระบบจองห้อง)",
+                                    a: "<div class='answer-box'>แนะนำ <b>Activity Diagram</b> (แสดงการไหลของงาน) หรือ <b>Sequence Diagram</b> (ลำดับเหตุการณ์)<br><b>Flow:</b> Start -> Login -> เลือกวัน/เวลา -> [Decision: ห้องว่างไหม?] -> (ว่าง: บันทึก/ยืนยัน) / (ไม่ว่าง: แจ้งเตือน) -> End</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Activity Diagram, Sequence Diagram, Decision Node (เงื่อนไข)"
+                                },
+                                {
+                                    q: "2.2 Validation, Test Case, Regression Test",
+                                    a: "<div class='answer-box'><b>Validation:</b> ตรวจสอบความถูกต้องของข้อมูลก่อนประมวลผล (เช่น วันที่ต้องไม่เป็นอดีต)<br><b>Regression Test:</b> การทดสอบซ้ำหลังแก้ไขโค้ด เพื่อมั่นใจว่าฟีเจอร์เดิมไม่เสียหาย</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Validation (ตรวจสอบข้อมูล), Business Rules, Regression Test (ทดสอบซ้ำ)"
+                                },
+                                {
+                                    q: "2.3 Virtualization (Hypervisor Type 1 vs 2)",
+                                    a: "<div class='answer-box'><b>Type 1 (Bare Metal):</b> ติดตั้งบน Hardware โดยตรง (เช่น VMware ESXi) ประสิทธิภาพสูง เหมาะกับ Server<br><b>Type 2 (Hosted):</b> ติดตั้งบน OS (เช่น VirtualBox) สะดวก เหมาะกับ Dev/Test<br><b>การใช้ทรัพยากร:</b> แบ่ง CPU/RAM จาก Host ไปให้ VM</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Type 1 (Bare Metal/บน Hardware), Type 2 (Hosted/บน OS), แบ่งปันทรัพยากร (Resource Sharing)"
+                                },
+                                {
+                                    q: "2.4 การสร้าง VM และ Debug",
+                                    a: "<div class='answer-box'><b>สร้าง:</b> กำหนด CPU, RAM, Disk, Network -> ติดตั้ง OS<br><b>ข้อดี:</b> ประหยัดฮาร์ดแวร์, แบ็คอัพง่าย (Snapshot)<br><b>Debug:</b> ดู Log, ใช้ Snapshot ย้อนกลับเมื่อพัง</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Snapshot, ประหยัดต้นทุน, ความปลอดภัย (Isolation)"
+                                }
+                            ]
+                        },
+                        {
+                            title: "ข้อ 3: QA & Version Control",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "3.1 การใช้ Git (ตรวจสอบ/แก้ไข/ป้องกัน)",
+                                    a: "<div class='answer-box'><b>ตรวจสอบ:</b> git log (ดูประวัติ), git blame (ดูคนแก้), git diff (ดูส่วนต่าง)<br><b>แก้ไข:</b> git revert (ยกเลิก commit แบบปลอดภัย), git reset (ย้อนเวลา)<br><b>ป้องกัน:</b> Pull Request (PR), Code Review, CI/CD</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: git log, git blame, git revert, Pull Request, Code Review"
+                                },
+                                {
+                                    q: "3.2 Testing Levels (Unit, Component, Integration)",
+                                    a: "<div class='answer-box'><b>Unit Test:</b> ทดสอบหน่วยย่อยที่สุด (Function)<br><b>Component Test:</b> ทดสอบระดับโมดูล/ส่วนประกอบ<br><b>Integration Test:</b> ทดสอบการเชื่อมต่อระหว่างโมดูล (API/DB)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Unit (ฟังก์ชันย่อย), Component (โมดูล), Integration (การเชื่อมต่อ)"
+                                },
+                                {
+                                    q: "3.3 Severity vs Priority",
+                                    a: "<div class='answer-box'><b>Severity (ความรุนแรง):</b> ผลกระทบทางเทคนิคต่อระบบ (เช่น ระบบล่ม = Critical)<br><b>Priority (ความเร่งด่วน):</b> ความสำคัญทางธุรกิจ/ลำดับการแก้ (เช่น คำผิดในหน้าแรก = High Priority แม้ Severity ต่ำ)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Severity (ผลกระทบทางเทคนิค), Priority (ความเร่งด่วนทางธุรกิจ)"
+                                }
+                            ]
+                        },
+                        {
+                            title: "ข้อ 4: Flow Design & Limitation",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "4.1 Input -> Process -> Output",
+                                    a: "<div class='answer-box'><b>Input:</b> รับค่า (เช่น Username, Password)<br><b>Process:</b> ประมวลผล (เช่น ตรวจสอบใน DB)<br><b>Output:</b> ผลลัพธ์ (เช่น แจ้งเตือน Login สำเร็จ)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: รับข้อมูล, ประมวลผล, แสดงผล"
+                                },
+                                {
+                                    q: "4.3 Software Limitation (ข้อจำกัด)",
+                                    a: "<div class='answer-box'>เช่น รองรับผู้ใช้พร้อมกันได้จำกัด, ต้องใช้อินเทอร์เน็ตตลอดเวลา, ข้อจำกัดด้าน Hardware</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: ข้อจำกัดด้านทรัพยากร, การเชื่อมต่อ, ความเข้ากันได้ (Compatibility)"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                2: {
+                    title: "สมรรถนะงานที่ 2: งานสนับสนุนด้านเทคนิค (Technical Support)",
+                    icon: "🔌",
+                    intro: "เน้นการออกแบบเครือข่าย (Network Design) การเลือกอุปกรณ์ การตั้งค่า IP และบริการ Server (DNS, DHCP)",
+                    topics: [
+                        {
+                            title: "เฉลย: การออกแบบเครือข่าย (Network Design)",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "1. การเลือกวัสดุอุปกรณ์ (BOM)",
+                                    a: "<div class='answer-box'><b>สายภายใน:</b> UTP CAT6 (รองรับ 1-10Gbps)<br><b>สายระหว่างตึก:</b> Fiber Optic Multimode (OM3/OM4) ระยะ <100m ความเร็วสูง<br><b>Switch:</b> L3 Switch (Core/Routing) + L2 Switch (Access/PoE)<br><b>Wi-Fi:</b> Access Point มาตรฐาน Wi-Fi 6 (802.11ax) รองรับ User หนาแน่น</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: UTP CAT6, Fiber Optic Multimode, L3 Switch, L2 PoE Switch, Wi-Fi 6 (802.11ax)"
+                                },
+                                {
+                                    q: "2. ขั้นตอนตรวจสอบสายสัญญาณ",
+                                    a: "<div class='answer-box'>1) <b>Visual Inspection:</b> ดูด้วยตาเปล่า (สายหัก/เข้าหัวไม่แน่น)<br>2) <b>Continuity Test:</b> ใช้เครื่อง Cable Tester เช็คความต่อเนื่อง/การเข้าหัวสลับสาย (Wire Map)<br>3) <b>Performance Test:</b> (ถ้ามี) ทดสอบสัญญาณรบกวน/ความเร็ว</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Visual Inspection, Cable Tester, Continuity (ความต่อเนื่อง), Wire Map"
+                                },
+                                {
+                                    q: "3. อุปกรณ์ Network Layer 1-4",
+                                    a: "<div class='answer-box'><b>Layer 1 (Physical):</b> Hub, Repeater, สาย LAN<br><b>Layer 2 (Data Link):</b> Switch, Bridge (ใช้ MAC Address)<br><b>Layer 3 (Network):</b> Router, L3 Switch (ใช้ IP Address)<br><b>Layer 4 (Transport):</b> Gateway, Firewall (บางฟังก์ชัน)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Layer 2 Switch (MAC), Layer 3 Router (IP), Layer 1 Hub"
+                                },
+                                {
+                                    q: "4. Ethernet vs Wi-Fi",
+                                    a: "<div class='answer-box'><b>Ethernet:</b> เสถียร, เร็ว, ปลอดภัยกว่า (ใช้กับ PC, Server)<br><b>Wi-Fi:</b> สะดวก, เคลื่อนที่ได้ (ใช้กับ Mobile, Notebook)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: ความเสถียร, ความคล่องตัว (Mobility), ความปลอดภัย"
+                                }
+                            ]
+                        },
+                        {
+                            title: "เฉลย: IP Address & Subnetting",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "5. Static vs Dynamic IP",
+                                    a: "<div class='answer-box'><b>Static IP:</b> IP ตายตัว ไม่เปลี่ยน เหมาะกับ Server, Printer, Router<br><b>Dynamic IP:</b> IP เปลี่ยนได้ รับจาก DHCP เหมาะกับ Client ทั่วไป</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Static (Server/อุปกรณ์หลัก), Dynamic (Client/ผู้ใช้ทั่วไป)"
+                                },
+                                {
+                                    q: "6. การแบ่ง Subnet (โจทย์ 192.168.10.0/24)",
+                                    a: "<div class='answer-box'><b>ตัวอย่างการแบ่ง (CIDR):</b><br>- <b>VLAN 10 (Admin):</b> 192.168.10.0/27 (30 IPs) -> GW: .1<br>- <b>VLAN 20 (Lab 1):</b> 192.168.10.64/26 (62 IPs) -> GW: .65<br>- <b>VLAN 30 (Wi-Fi):</b> 192.168.10.128/25 (126 IPs) -> GW: .129<br><b>Gateway:</b> มักใช้ IP แรกหรือท้ายสุดของวง</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: CIDR (/26, /27), Network ID, Gateway, Broadcast Address"
+                                },
+                                {
+                                    q: "7. VLAN, InterVLAN, STP, Load Balancing",
+                                    a: "<div class='answer-box'><b>VLAN:</b> แบ่งเครือข่ายเสมือน ลด Broadcast<br><b>InterVLAN Routing:</b> ให้ VLAN คุยกันได้ (ผ่าน L3 Switch/Router)<br><b>STP:</b> ป้องกัน Loop ในเครือข่าย<br><b>Load Balancing:</b> กระจายภาระงาน/อินเทอร์เน็ต (Dual WAN)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: ลด Broadcast (VLAN), L3 Switch (InterVLAN), ป้องกัน Loop (STP), กระจายโหลด/Failover"
+                                }
+                            ]
+                        },
+                        {
+                            title: "เฉลย: Server & Services",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "8. เลือกระบบปฏิบัติการและบริการ",
+                                    a: "<div class='answer-box'><b>OS:</b> Linux (Ubuntu/Debian) หรือ Windows Server<br><b>DNS (Bind9):</b> แปลง Domain เป็น IP<br><b>DHCP (ISC-DHCP):</b> แจก IP อัตโนมัติ<br><b>WEB (Apache/Nginx):</b> ให้บริการเว็บไซต์<br><b>RADIUS (FreeRADIUS):</b> ยืนยันตัวตน Wi-Fi (Authentication)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Linux/Windows Server, DNS (Domain Name System), DHCP, Web Server, RADIUS (Authentication)"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                3: {
+                    title: "สมรรถนะงานที่ 3: งานวิเคราะห์ข้อมูล (Data Analysis)",
+                    icon: "📊",
+                    intro: "เน้นคุณภาพของข้อมูล (Data Quality), ความเสี่ยง (Security Risks) และการเลือกรูปแบบการนำเสนอข้อมูล (Visualization)",
+                    topics: [
+                        {
+                            title: "ข้อ 1: องค์ประกอบคุณภาพข้อมูล (Data Quality)",
+                            type: "grid_cards",
+                            items: [
+                                { title: "1. Accuracy (ความถูกต้อง)", desc: "ข้อมูลต้องตรงกับความเป็นจริง ไม่ผิดเพี้ยน" },
+                                { title: "2. Completeness (ความครบถ้วน)", desc: "ข้อมูลต้องไม่ขาดหาย ไม่มีค่าว่าง (Null) ในจุดสำคัญ" },
+                                { title: "3. Consistency (ความสอดคล้อง)", desc: "ข้อมูลเรื่องเดียวกันต้องตรงกันในทุกแหล่ง" },
+                                { title: "4. Timeliness (ความเป็นปัจจุบัน)", desc: "ข้อมูลต้องทันสมัย อัปเดตล่าสุด" },
+                                { title: "5. Relevancy (ความตรงประเด็น)", desc: "ข้อมูลต้องตรงกับวัตถุประสงค์การใช้งาน" },
+                                { title: "6. Availability (ความพร้อมใช้)", desc: "ข้อมูลต้องเข้าถึงได้ง่ายเมื่อต้องการ" }
+                            ]
+                        },
+                        {
+                            title: "ข้อ 2: กรณีศึกษา FreshMart (Data Risks)",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ระบุความเสี่ยงเชิงข้อมูล 3 รายการ",
+                                    a: "<div class='answer-box'>1) <b>BYOD (Bring Your Own Device):</b> พนักงานใช้อุปกรณ์ส่วนตัว เข้าถึงข้อมูลยากต่อการควบคุมความปลอดภัย<br>2) <b>Password Sharing:</b> พนักงานแชร์รหัสผ่าน ทำให้ระบุตัวตนผู้กระทำผิดไม่ได้ (Accountability)<br>3) <b>Excessive Privileges:</b> การให้สิทธิ์เข้าถึงข้อมูลเกินความจำเป็น เสี่ยงต่อข้อมูลรั่วไหล</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: BYOD (อุปกรณ์ส่วนตัว), Password Sharing (แชร์รหัส), Excessive Privileges (สิทธิ์เกินจำเป็น), ข้อมูลรั่วไหล (Data Leak)"
+                                }
+                            ]
+                        },
+                        {
+                            title: "ข้อ 3: การเลือก Visualization (Lab)",
+                            type: "chart_lab"
+                        }
+                    ]
+                },
+                4: {
+                    title: "สมรรถนะงานที่ 4: พัฒนา Mobile App",
+                    icon: "📱",
+                    intro: "ครอบคลุมหลักการพัฒนาแอปมือถือ ประเภทข้อผิดพลาด (Error Types) วิธีการทดสอบ และเครื่องมือที่ใช้",
+                    topics: [
+                        {
+                            title: "เฉลย: หลักการ & ข้อผิดพลาด (Errors)",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ข้อ 1: หลักการเขียนโปรแกรมมือถือ 4 ข้อ",
+                                    a: "<div class='answer-box'>1) <b>Performance & Battery:</b> เขียนโค้ดให้ประหยัดพลังงานและหน่วยความจำ<br>2) <b>Responsive UI:</b> รองรับหน้าจอหลายขนาด (Auto Layout/Constraint)<br>3) <b>Security & Permissions:</b> ขอสิทธิ์เท่าที่จำเป็น<br>4) <b>Network Awareness:</b> จัดการสถานะ Offline/Online ได้ดี</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Performance (ประสิทธิภาพ), Responsive UI (รองรับหลายหน้าจอ), Permission (สิทธิ์การเข้าถึง)"
+                                },
+                                {
+                                    q: "ข้อ 2: ประเภทของ Error 4 ประเภท",
+                                    a: "<div class='answer-box'>1) <b>Syntax Error:</b> ผิดไวยากรณ์ภาษา (Compile ไม่ผ่าน)<br>2) <b>Runtime Error:</b> โปรแกรมหยุดทำงานขณะใช้ (เช่น หารด้วย 0, Null Pointer)<br>3) <b>Logic Error:</b> โปรแกรมทำงานได้แต่ผลลัพธ์ผิด<br>4) <b>Semantic Error:</b> ใช้คำสั่งถูกแต่ความหมายผิดบริบท</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Syntax Error, Runtime Error, Logic Error, Semantic Error"
+                                }
+                            ]
+                        },
+                        {
+                            title: "เฉลย: การทดสอบ & เครื่องมือ",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ข้อ 3: วิธีการทดสอบ 4 ประเภท",
+                                    a: "<div class='answer-box'>1) <b>Unit Testing:</b> ทดสอบฟังก์ชันย่อย<br>2) <b>Integration Testing:</b> ทดสอบการเชื่อมต่อโมดูล/API<br>3) <b>UI/Functional Testing:</b> ทดสอบการใช้งานหน้าจอ/Flow<br>4) <b>Performance Testing:</b> ทดสอบความเร็ว/การใช้ทรัพยากร</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Unit Test, Integration Test, UI Test, Performance Test"
+                                },
+                                {
+                                    q: "ข้อ 4: เครื่องมือทดสอบ 4 อย่าง",
+                                    a: "<div class='answer-box'>1) <b>Logcat (Android Studio):</b> ดู Log การทำงาน/Error<br>2) <b>Emulator/Simulator:</b> จำลองอุปกรณ์มือถือ<br>3) <b>Firebase Crashlytics:</b> รายงานแอปเด้งจากผู้ใช้จริง<br>4) <b>JUnit/Espresso:</b> เขียนโค้ดทดสอบอัตโนมัติ</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Logcat, Emulator, Crashlytics, JUnit"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                5: {
+                    title: "สมรรถนะงานที่ 5: Cloud & Software Architecture",
+                    icon: "☁️",
+                    intro: "เน้น UML ขั้นสูง, การออกแบบฐานข้อมูล Relational vs NoSQL บน Cloud และหลักการ UI/UX",
+                    topics: [
+                        {
+                            title: "เฉลย: UML Modeling & Database Design",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ข้อ 1: บทบาทของ UML & ประเภทแผนภาพ",
+                                    a: "<div class='answer-box'><b>บทบาท:</b> 1) สื่อสารให้ทีมเข้าใจตรงกัน (Communication) 2) เป็นพิมพ์เขียวของระบบ (Blueprint)<br><b>3 แผนภาพแนะนำ:</b><br>1) <b>Use Case Diagram:</b> ใครทำอะไรได้บ้าง (Actor-Function)<br>2) <b>Class Diagram:</b> โครงสร้างข้อมูล/Code<br>3) <b>Sequence Diagram:</b> ลำดับการทำงานตามเวลา</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Communication tool, Blueprint, Use Case, Class Diagram, Sequence Diagram"
+                                },
+                                {
+                                    q: "ข้อ 2-3: Relational DB vs Object-Oriented",
+                                    a: "<div class='answer-box'><b>หลักการ Relational DB:</b> ตาราง (Table), Primary Key (PK), Foreign Key (FK), Normalization (ลดซ้ำซ้อน)<br><b>การเชื่อมโยง OO:</b> Class = Table, Attribute = Column, Object = Row</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Primary Key, Foreign Key, Normalization, Mapping Class to Table"
+                                }
+                            ]
+                        },
+                        {
+                            title: "เฉลย: Cloud Database & NoSQL",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ข้อ 4: หลักการออกแบบ Cloud DB",
+                                    a: "<div class='answer-box'>1) <b>Scalability:</b> รองรับการขยายตัว (Auto-scale)<br>2) <b>Availability:</b> ความพร้อมใช้งานสูง (Replication/Zone)<br>3) <b>Security:</b> ความปลอดภัย (Encryption)</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Scalability (ขยายตัว), Availability (ความพร้อมใช้), Security (ความปลอดภัย)"
+                                },
+                                {
+                                    q: "ข้อ 5: NoSQL Database Types",
+                                    a: "<div class='answer-box'>1) <b>Document DB (เช่น MongoDB):</b> เก็บแบบ JSON ยืดหยุ่น เหมาะกับข้อมูลไม่ตายตัว (Unstructured)<br>2) <b>Key-Value DB (เช่น Redis):</b> อ่านเขียนเร็วมาก เหมาะกับ Caching/Session</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Document DB (JSON), Key-Value DB (Caching), Flexible Schema"
+                                }
+                            ]
+                        },
+                        {
+                            title: "เฉลย: UI/UX Design & Tools",
+                            type: "accordion",
+                            content: [
+                                {
+                                    q: "ข้อ 6: หลักการ UI Design (2 ข้อ)",
+                                    a: "<div class='answer-box'>1) <b>Consistency:</b> ความสม่ำเสมอ (สี/ปุ่มเหมือนกันทั้งแอป) เพื่อให้เรียนรู้ง่าย<br>2) <b>Feedback:</b> การตอบสนองทันที (เช่น กดปุ่มแล้วมี Loading) ให้ผู้รู้สถานะ</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Consistency (ความสม่ำเสมอ), Feedback (การตอบสนอง), User-Centric"
+                                },
+                                {
+                                    q: "ข้อ 7: เครื่องมือ UI (Figma/Adobe XD)",
+                                    a: "<div class='answer-box'>1) <b>Real-time Collaboration:</b> ทำงานร่วมกันได้พร้อมกันหลายคน<br>2) <b>Interactive Prototyping:</b> สร้างแบบจำลองที่คลิกได้จริงเพื่อทดสอบก่อนเขียนโค้ด</div>",
+                                    keywords: "Keywords ที่ต้องตอบ: Real-time Collaboration, Prototyping (ต้นแบบ)"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        };
+
+        const app = {
+            activeChart: null,
+            
+            init: function() {
+                this.switchTab('intro');
+            },
+
+            switchTab: function(tabId) {
+                // Update Nav UI
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-100', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-50', 'border-transparent');
+                });
+                const activeBtn = document.getElementById(`nav-${tabId}`);
+                if(activeBtn) {
+                    activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50', 'border-transparent');
+                    activeBtn.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-100', 'shadow-sm');
+                }
+
+                // Render Content
+                const contentArea = document.getElementById('main-content');
+                contentArea.innerHTML = ''; // Clear current
+
+                if (tabId === 'intro') {
+                    this.renderIntro(contentArea);
+                } else {
+                    this.renderCompetency(contentArea, appData.competencies[tabId]);
+                }
+            },
+
+            renderIntro: function(container) {
+                container.innerHTML = `
+                    <div class="max-w-4xl mx-auto space-y-8 fade-in">
+                        <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
+                            <div class="absolute top-0 right-0 opacity-10 text-9xl transform translate-x-10 -translate-y-10">🎓</div>
+                            <h2 class="text-3xl font-bold mb-4 relative z-10">เฉลยข้อสอบ V-NET 2568 (ฉบับเจาะลึก)</h2>
+                            <p class="text-indigo-100 text-lg relative z-10 max-w-2xl">
+                                คู่มือเฉลยละเอียดสำหรับนักศึกษา ปวส. สาขาเทคโนโลยีสารสนเทศ 
+                                รวมคำตอบที่ถูกต้องและ Keywords สำคัญครบทั้ง 5 สมรรถนะงาน
+                            </p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${Object.entries(appData.competencies).map(([key, comp]) => `
+                                <div onclick="app.switchTab(${key})" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md hover:border-indigo-300 transition-all cursor-pointer group flex flex-col h-full">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div class="text-3xl bg-slate-50 w-12 h-12 rounded-lg flex items-center justify-center">${comp.icon}</div>
+                                        <h3 class="font-bold text-slate-800 leading-tight">${comp.title.replace('สมรรถนะงานที่ ', '')}</h3>
+                                    </div>
+                                    <p class="text-sm text-slate-500 mb-4 flex-grow">${comp.intro}</p>
+                                    <div class="text-indigo-600 text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all mt-auto">
+                                        ดูเฉลย <span class="bg-indigo-50 px-2 py-0.5 rounded text-xs">คลิกเลย</span> <span>→</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-amber-800 text-sm shadow-sm">
+                            <h4 class="font-bold mb-1">💡 เทคนิคการทำข้อสอบ:</h4>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>อ่านโจทย์ให้แตก (ถามอะไร? ทำไม? อย่างไร?)</li>
+                                <li><b>ต้องเขียน Keywords</b> ที่ระบุในกล่องสีเหลืองให้ครบ เพื่อคะแนนเต็ม</li>
+                                <li>ยกตัวอย่างประกอบเสมอหากโจทย์ถามเชิงวิเคราะห์</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderCompetency: function(container, data) {
+                const headerHTML = `
+                    <div class="mb-8 fade-in">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-4xl shadow-sm border border-slate-100">
+                                ${data.icon}
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-800">${data.title}</h2>
+                                <p class="text-slate-500 text-sm mt-1">แนวข้อสอบและเฉลยละเอียด</p>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 text-indigo-900 leading-relaxed shadow-sm">
+                            <span class="font-bold">ขอบเขตเนื้อหา:</span> ${data.intro}
+                        </div>
+                    </div>
+                `;
+
+                const contentHTML = data.topics.map((topic, index) => `
+                    <section class="mb-8 fade-in" style="animation-delay: ${index * 50}ms">
+                        <h3 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                            ${topic.title}
+                        </h3>
+                        ${this.renderTopicType(topic)}
+                    </section>
+                `).join('');
+
+                container.innerHTML = `<div class="max-w-4xl mx-auto pb-20">${headerHTML}${contentHTML}</div>`;
+                
+                if(data.topics.some(t => t.type === 'chart_lab')) {
+                    this.initChartLab();
+                }
+            },
+
+            renderTopicType: function(topic) {
+                switch(topic.type) {
+                    case 'accordion':
+                        return `<div class="space-y-3">
+                            ${topic.content.map(item => `
+                                <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                                    <details class="group">
+                                        <summary class="flex justify-between items-start cursor-pointer p-4 bg-white font-semibold text-slate-800 hover:bg-slate-50 transition-colors select-none">
+                                            <span class="flex-1 pr-4">${item.q}</span>
+                                            <span class="text-slate-400 group-open:text-indigo-500 transform group-open:rotate-180 transition-transform mt-1">▼</span>
+                                        </summary>
+                                        <div class="p-5 bg-slate-50 border-t border-slate-100 text-slate-700 leading-relaxed">
+                                            ${item.a}
+                                            ${item.keywords ? `<div class="keyword-box">🔑 <b>${item.keywords}</b></div>` : ''}
+                                        </div>
+                                    </details>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                    
+                    case 'flowchart':
+                        return `
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                            <div class="flex flex-col md:flex-row items-center justify-center gap-2 min-w-max">
+                                ${topic.steps.map((step, i) => `
+                                    <div class="relative flex flex-col items-center group">
+                                        <div class="px-5 py-2 ${i===0 || i===topic.steps.length-1 ? 'bg-slate-800 text-white rounded-full' : 'bg-white border-2 border-indigo-600 text-indigo-700 rounded-lg'} font-bold shadow-sm z-10 text-sm whitespace-nowrap">
+                                            ${step}
+                                        </div>
+                                        ${i < topic.steps.length - 1 ? `
+                                            <div class="h-6 w-0.5 bg-slate-300 md:w-8 md:h-0.5 md:bg-slate-300 my-1 md:my-0"></div>
+                                            <div class="absolute top-full md:top-1/2 md:-right-4 text-slate-300 transform md:-translate-y-1/2 rotate-90 md:rotate-0 text-xs">➤</div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <p class="text-center text-xs text-slate-400 mt-4">แผนผังลำดับการทำงาน (Activity Flow)</p>
+                        </div>`;
+
+                    case 'layers':
+                        return `
+                        <div class="flex flex-col-reverse gap-2 bg-slate-800 p-4 rounded-xl shadow-inner max-w-lg mx-auto">
+                            ${topic.layers.map(layer => `
+                                <div class="bg-slate-700 p-3 rounded-lg text-white flex justify-between items-center group">
+                                    <span class="font-bold">${layer.name}</span>
+                                    <span class="text-xs text-slate-300 bg-slate-600 px-2 py-1 rounded">${layer.desc}</span>
+                                </div>
+                            `).join('')}
+                        </div>`;
+
+                    case 'checklist':
+                        return `
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="p-4 font-semibold w-1/3">รายการ (Item)</th>
+                                        <th class="p-4 font-semibold text-indigo-700 w-1/3">สเปคที่ต้องตอบ</th>
+                                        <th class="p-4 font-semibold hidden sm:table-cell w-1/3">เหตุผล (Reasoning)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    ${topic.items.map(item => `
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-4 font-medium text-slate-800">${item.item}</td>
+                                            <td class="p-4 text-indigo-700 font-bold bg-indigo-50/50">${item.spec}</td>
+                                            <td class="p-4 text-slate-500 hidden sm:table-cell">${item.reason}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>`;
+
+                    case 'grid_cards':
+                        return `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${topic.items.map(item => `
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm hover:border-emerald-400 transition-colors h-full">
+                                    <h4 class="font-bold text-slate-800 mb-2 text-sm">${item.title}</h4>
+                                    <p class="text-xs text-slate-500">${item.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>`;
+
+                    case 'text_block':
+                        return `
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="font-mono text-sm text-slate-700 leading-relaxed whitespace-pre-line">${topic.content}</div>
+                        </div>`;
+
+                    case 'quiz':
+                        return `
+                        <div class="space-y-4">
+                            ${topic.questions.map((q, idx) => `
+                                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm" id="quiz-card-${idx}">
+                                    <p class="font-bold text-lg mb-4 text-slate-800">${idx + 1}. ${q.q}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${q.choices.map(c => `
+                                            <button onclick="app.checkAnswer(this, '${c}', '${q.ans}', 'quiz-msg-${idx}')" 
+                                                class="px-4 py-2 rounded-full border border-slate-300 text-slate-600 hover:bg-indigo-50 hover:border-indigo-300 transition-colors text-sm">
+                                                ${c}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                    <div id="quiz-msg-${idx}" class="mt-3 text-sm font-bold h-6"></div>
+                                </div>
+                            `).join('')}
+                        </div>`;
+
+                    case 'comparison':
+                        return `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-4 rounded-xl overflow-hidden shadow-sm border border-slate-200">
+                            <div class="bg-blue-50 p-6 border-b md:border-b-0 border-blue-100">
+                                <h4 class="font-bold text-blue-800 text-lg mb-4 text-center border-b border-blue-200 pb-2">${topic.left.title}</h4>
+                                <ul class="space-y-3">
+                                    ${topic.left.features.map(f => `<li class="flex items-start gap-2 text-sm text-blue-800"><span>🔹</span> ${f}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-6 border-orange-100">
+                                <h4 class="font-bold text-orange-800 text-lg mb-4 text-center border-b border-orange-200 pb-2">${topic.right.title}</h4>
+                                <ul class="space-y-3">
+                                    ${topic.right.features.map(f => `<li class="flex items-start gap-2 text-sm text-orange-800"><span>🔸</span> ${f}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>`;
+
+                    case 'chart_lab':
+                        return `
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wide mb-4 text-center">โจทย์: เลือกกราฟให้เหมาะสมกับข้อมูล</h4>
+                            <div class="flex flex-wrap gap-3 mb-6 justify-center">
+                                <button onclick="app.renderChart('bar')" class="px-4 py-2 bg-slate-100 rounded-lg hover:bg-indigo-600 hover:text-white transition-colors text-sm font-medium border border-slate-200">1. เปรียบเทียบ 5 สาขา</button>
+                                <button onclick="app.renderChart('line')" class="px-4 py-2 bg-slate-100 rounded-lg hover:bg-indigo-600 hover:text-white transition-colors text-sm font-medium border border-slate-200">2. แนวโน้มยอดขาย 30 วัน</button>
+                                <button onclick="app.renderChart('pie')" class="px-4 py-2 bg-slate-100 rounded-lg hover:bg-indigo-600 hover:text-white transition-colors text-sm font-medium border border-slate-200">3. สัดส่วนยอดขายตามหมวดหมู่</button>
+                            </div>
+                            <div class="chart-container bg-slate-50 rounded-lg border border-slate-100 p-2">
+                                <canvas id="vizCanvas"></canvas>
+                            </div>
+                            <div id="chart-desc" class="text-center text-sm text-slate-600 mt-4 p-3 bg-emerald-50 rounded-lg border border-emerald-100 hidden"></div>
+                        </div>`;
+
+                    default: return '';
+                }
+            },
+
+            checkAnswer: function(btn, choice, correct, msgId) {
+                const msgEl = document.getElementById(msgId);
+                const allBtns = btn.parentElement.querySelectorAll('button');
+                
+                allBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('bg-indigo-50', 'hover:bg-indigo-50', 'border-slate-300');
+                    if (b.innerText.includes(correct)) {
+                        b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-700');
+                    } else if (b === btn && choice !== correct) {
+                        b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-700');
+                    } else {
+                        b.classList.add('opacity-50');
+                    }
+                });
+
+                if (choice === correct) {
+                    msgEl.className = "mt-3 text-sm font-bold h-6 text-emerald-600";
+                    msgEl.innerText = "ถูกต้อง! 🎉 คำตอบคือ " + correct;
+                } else {
+                    msgEl.className = "mt-3 text-sm font-bold h-6 text-rose-500";
+                    msgEl.innerText = `ผิดครับ! คำตอบที่ถูกคือ ${correct}`;
+                }
+            },
+
+            initChartLab: function() {
+                setTimeout(() => this.renderChart('bar'), 100); 
+            },
+
+            renderChart: function(type) {
+                const ctx = document.getElementById('vizCanvas').getContext('2d');
+                const descEl = document.getElementById('chart-desc');
+                
+                if (this.activeChart) this.activeChart.destroy();
+                descEl.classList.remove('hidden');
+
+                let config = {};
+                
+                if (type === 'bar') {
+                    descEl.innerHTML = "✅ <b>เฉลย:</b> ใช้ <span class='text-indigo-600 font-bold'>Bar Chart (กราฟแท่ง)</span> เพราะต้องการเปรียบเทียบข้อมูลคนละกลุ่ม (Categorical) ให้เห็นความสั้นยาวชัดเจน";
+                    config = {
+                        type: 'bar',
+                        data: {
+                            labels: ['สาขา A', 'สาขา B', 'สาขา C', 'สาขา D', 'สาขา E'],
+                            datasets: [{
+                                label: 'ยอดขาย (บาท)',
+                                data: [12000, 19000, 8000, 15000, 22000],
+                                backgroundColor: '#6366f1',
+                                borderRadius: 4
+                            }]
+                        },
+                        options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+                    };
+                } else if (type === 'line') {
+                    descEl.innerHTML = "✅ <b>เฉลย:</b> ใช้ <span class='text-indigo-600 font-bold'>Line Chart (กราฟเส้น)</span> เพราะเป็นข้อมูลต่อเนื่องตามเวลา (Time Series) เพื่อดู Trend ขึ้นลง";
+                    config = {
+                        type: 'line',
+                        data: {
+                            labels: ['Day 1', 'Day 5', 'Day 10', 'Day 15', 'Day 20', 'Day 25', 'Day 30'],
+                            datasets: [{
+                                label: 'ยอดขายรายวัน',
+                                data: [65, 59, 80, 81, 56, 55, 90],
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                tension: 0.3,
+                                fill: true
+                            }]
+                        },
+                        options: { maintainAspectRatio: false }
+                    };
+                } else if (type === 'pie') {
+                    descEl.innerHTML = "✅ <b>เฉลย:</b> ใช้ <span class='text-indigo-600 font-bold'>Pie Chart (กราฟวงกลม)</span> เพื่อดูส่วนแบ่ง (Part-to-whole) ว่าหมวดไหนกินพื้นที่เยอะสุด";
+                    config = {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['อาหาร', 'เครื่องใช้', 'เสื้อผ้า'],
+                            datasets: [{
+                                data: [300, 50, 100],
+                                backgroundColor: ['#f59e0b', '#3b82f6', '#ec4899']
+                            }]
+                        },
+                        options: { maintainAspectRatio: false }
+                    };
+                }
+
+                this.activeChart = new Chart(ctx, config);
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
